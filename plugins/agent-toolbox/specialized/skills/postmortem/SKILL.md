@@ -13,6 +13,7 @@ References supplement this contract with target-specific placement checks and re
 
 - The user points out a mistake and then asks to prevent recurrence, such as "二度と起きないように", "同じミスをしないように", or "rulesを直して"
 - The user explicitly invokes `/postmortem` immediately after a correction
+- The assistant detects, or the user points out, that the same judgment or instruction failure has recurred, even without an explicit postmortem request
 
 Do not activate for a plain bug fix or a one-off technical workaround with no judgment failure. That belongs to the appropriate implementation or learning workflow.
 
@@ -27,6 +28,7 @@ Do not activate for a plain bug fix or a one-off technical workaround with no ju
 - Complete the analysis, placement decision, and full content of the change before moving to verification. Do not declare the postmortem complete from a partial file, a reference link, or a passing check while required content is still missing.
 - Do not create or request a custom validation script to compensate for missing tooling. After the content and placement are complete, use existing project checks when they exist and report checks that were not applicable or could not run.
 - Keep the edit within the selected source-of-truth boundary, preserve unrelated user changes and existing comments, and match the target's language, structure, and conventions. Do not use destructive or lossy file operations.
+- Treat editing the source of truth, verifying rendered output, and applying or distributing it as separate actions. Do not infer authorization for applying or distributing a change from a postmortem request or from a request for status; perform those actions only when authorized by the user or applicable instructions. Report an unapplied target as a boundary, not as unfinished source editing or a reason to ask for an unrequested deployment.
 
 When the selected artifact concerns planner output, preserve the planner-owned plan path, ADR ownership, and user-owned approval state. Never move a plan to a legacy path, change `Approval` from `[ ]` to `[x]`, or claim that a plan was approved. The target-specific checks and exact path rules are in [Target checks](references/target-checks.md).
 

@@ -47,6 +47,8 @@ For an expired IAM Identity Center session, run:
 aws sso login --sso-session <session-name>
 ```
 
+通常のブラウザ自動起動を使用し、ユーザーの指定や明確な必要性がない限り、`--no-browser`、`--use-device-code` などの余分なオプションを付けない。
+
 Do not hand reauthentication to the user.
 If the identity provider requires account-owner action, explain the exact action.
 Resume the login process after that action.
